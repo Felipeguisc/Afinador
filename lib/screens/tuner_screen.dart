@@ -89,11 +89,13 @@ class _TunerScreenState extends State<TunerScreen>
     final hasSignal = _reading != null;
     final cents = _reading?.cents ?? 0;
     final isInTune = _reading?.isInTune ?? false;
-    final noteLabel = _reading?.targetString.label ?? '—';
-    final octaveHint = _lockedString == null && hasSignal
-        ? 'Corda ${_reading!.targetString.stringNumber}'
-        : (_lockedString != null
-            ? 'Corda ${_lockedString!.stringNumber}'
+    final noteLabel = _reading?.targetString.label ??
+        _lockedString?.label ??
+        '—';
+    final octaveHint = _lockedString != null
+        ? 'Corda ${_lockedString!.stringNumber}'
+        : (hasSignal
+            ? 'Corda ${_reading!.targetString.stringNumber}'
             : 'Toque uma corda');
 
     return Scaffold(

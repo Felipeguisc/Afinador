@@ -19,5 +19,8 @@ void main() {
     expect(find.text('AFINADOR'), findsOneWidget);
     expect(find.text('CORDA'), findsOneWidget);
     expect(find.text('Ligar microfone'), findsOneWidget);
+    expect(find.text('Aguardando som…'), findsOneWidget);
+    expect(find.text('Aumentar'), findsNothing);
+    expect(find.text('Diminuir'), findsNothing);
   });
 }

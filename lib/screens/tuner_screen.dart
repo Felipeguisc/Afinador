@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../models/tuning.dart';
+import '../models/tuning_direction.dart';
 import '../services/audio_tuner_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/string_selector.dart';
@@ -151,10 +152,9 @@ class _TunerScreenState extends State<TunerScreen>
                   ),
                 ),
                 const SizedBox(height: 10),
-                _CentsBadge(
+                _TuningDirectionBadge(
                   hasSignal: hasSignal,
                   cents: cents,
-                  isInTune: isInTune,
                   frequency: _reading?.frequency,
                 ),
                 const SizedBox(height: 28),
@@ -251,59 +251,80 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _CentsBadge extends StatelessWidget {
-  const _CentsBadge({
+class _TuningDirectionBadge extends StatelessWidget {
+  const _TuningDirectionBadge({
     required this.hasSignal,
     required this.cents,
-    required this.isInTune,
     required this.frequency,
   });
 
   final bool hasSignal;
   final double cents;
-  final bool isInTune;
   final double? frequency;
 
   @override
   Widget build(BuildContext context) {
-    String label;
-    Color color;
-    if (!hasSignal) {
-      label = 'Aguardando som…';
-      color = AppTheme.muted;
-    } else if (isInTune) {
-      label = 'Afinado';
-      color = AppTheme.sage;
-    } else if (cents < 0) {
-      label = '${cents.abs().toStringAsFixed(0)} cents grave';
-      color = AppTheme.amber;
-    } else {
-      label = '${cents.toStringAsFixed(0)} cents agudo';
-      color = AppTheme.amber;
-    }
+    final direction = TuningDirection.fromCents(
+      hasSignal: hasSignal,
+      cents: cents,
+    );
+    final color = switch (direction.kind) {
+      TuningDirectionKind.inTune => AppTheme.sage,
+      TuningDirectionKind.raise || TuningDirectionKind.lower => AppTheme.amber,
+      TuningDirectionKind.idle => AppTheme.muted,
+    };
+    final icon = switch (direction.kind) {
+      TuningDirectionKind.raise => Icons.arrow_upward_rounded,
+      TuningDirectionKind.lower => Icons.arrow_downward_rounded,
+      TuningDirectionKind.inTune => Icons.check_rounded,
+      TuningDirectionKind.idle => Icons.graphic_eq_rounded,
+    };
 
-    return Column(
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.dmSans(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: color,
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 180),
+      child: Column(
+        key: ValueKey(direction.kind),
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 22, color: color),
+              const SizedBox(width: 8),
+              Text(
+                direction.label,
+                style: GoogleFonts.dmSans(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+            ],
           ),
-        ),
-        if (frequency != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              '${frequency!.toStringAsFixed(1)} Hz',
-              style: GoogleFonts.dmSans(
-                fontSize: 13,
-                color: AppTheme.muted,
+          if (direction.detail != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                direction.detail!,
+                style: GoogleFonts.dmSans(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: color.withValues(alpha: 0.85),
+                ),
               ),
             ),
-          ),
-      ],
+          if (hasSignal && frequency != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                '${frequency!.toStringAsFixed(1)} Hz',
+                style: GoogleFonts.dmSans(
+                  fontSize: 13,
+                  color: AppTheme.muted,
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

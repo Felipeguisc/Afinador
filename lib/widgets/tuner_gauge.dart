@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_theme.dart';
 import '../utils/exponential_smoother.dart';
@@ -103,12 +104,74 @@ class _TunerGaugeState extends State<TunerGauge>
 
     return AspectRatio(
       aspectRatio: 1.35,
-      child: CustomPaint(
-        painter: _GaugePainter(
-          cents: displayedCents,
-          needleOpacity: needleOpacity,
-          isInTune: visuallyInTune,
-        ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CustomPaint(
+            painter: _GaugePainter(
+              cents: displayedCents,
+              needleOpacity: needleOpacity,
+              isInTune: visuallyInTune,
+            ),
+          ),
+          // Dicas laterais: grave → aumentar; agudo → diminuir.
+          // Sem sinal: ocultas para não deixar direção antiga na tela.
+          if (widget.hasSignal) ...[
+            Align(
+              alignment: const Alignment(-0.92, 0.55),
+              child: _SideHint(
+                icon: Icons.arrow_upward_rounded,
+                label: 'Aumentar',
+                active: !visuallyInTune && displayedCents < 0,
+              ),
+            ),
+            Align(
+              alignment: const Alignment(0.92, 0.55),
+              child: _SideHint(
+                icon: Icons.arrow_downward_rounded,
+                label: 'Diminuir',
+                active: !visuallyInTune && displayedCents > 0,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SideHint extends StatelessWidget {
+  const _SideHint({
+    required this.icon,
+    required this.label,
+    required this.active,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = active
+        ? AppTheme.amber
+        : AppTheme.muted.withValues(alpha: 0.35);
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 180),
+      opacity: active ? 1 : 0.55,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: color),
+          Text(
+            label,
+            style: GoogleFonts.dmSans(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }

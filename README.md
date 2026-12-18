@@ -32,6 +32,18 @@ Na primeira execução, liberar o microfone quando o sistema pedir.
 - `lib/screens/tuner_screen.dart` — tela principal
 - `lib/models/tuning.dart` — cordas E2 A2 D3 G3 B3 E4
 
+## Ícone do app
+
+Fonte vetorial em `assets/icon/afinador_icon.svg` (foreground adaptativo Android: `afinador_icon_foreground.svg`).
+
+Para regenerar os ícones de Android, iOS e web após editar o SVG:
+
+```bash
+# renderiza PNG 1024 a partir do SVG (cairosvg / equivalente)
+# depois:
+dart run flutter_launcher_icons
+```
+
 ## Testes
 
 ```bash

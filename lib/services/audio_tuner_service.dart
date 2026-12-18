@@ -6,6 +6,7 @@ import 'package:record/record.dart';
 
 import '../models/note.dart';
 import '../models/tuning.dart';
+import '../models/tuning_direction.dart';
 import 'pitch_detector.dart';
 
 enum TunerStatus { idle, listening, denied, error }
@@ -35,7 +36,7 @@ class AudioTunerService {
         _detector = detector ?? PitchDetector(sampleRate: _sampleRate);
 
   static const _sampleRate = 44100;
-  static const _inTuneCents = 5.0;
+  static const _inTuneCents = TuningDirection.inTuneCents;
 
   final AudioRecorder _recorder;
   final PitchDetector _detector;

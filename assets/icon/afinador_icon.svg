@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Afinador">
+  <defs>
+    <!-- Stage charcoal wash -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1C1814"/>
+      <stop offset="55%" stop-color="#12100E"/>
+      <stop offset="100%" stop-color="#0A0908"/>
+    </linearGradient>
+    <!-- Warm amber body with soft highlight -->
+    <linearGradient id="wood" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#FFD59A"/>
+      <stop offset="38%" stop-color="#E8A54B"/>
+      <stop offset="100%" stop-color="#C4812E"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0B45A"/>
+      <stop offset="100%" stop-color="#D4923A"/>
+    </linearGradient>
+    <radialGradient id="holeGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2A241C"/>
+      <stop offset="100%" stop-color="#0A0908"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Full-bleed background (platforms apply their own masks) -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Soft vignette ring for depth without clutter -->
+  <circle cx="512" cy="530" r="390" fill="#1C1814" opacity="0.55"/>
+
+  <!-- Guitar group: rotated ~38° for dynamic but readable silhouette -->
+  <g transform="translate(512 520) rotate(-38) translate(-512 -520)">
+    <!-- Lower bout -->
+    <ellipse cx="512" cy="668" rx="198" ry="168" fill="url(#wood)"/>
+    <!-- Upper bout -->
+    <ellipse cx="512" cy="470" rx="148" ry="128" fill="url(#wood)"/>
+    <!-- Waist bridge fill so bouts read as one body -->
+    <path d="M364 560 C364 510, 660 510, 660 560 C660 610, 364 610, 364 560 Z" fill="url(#wood)"/>
+
+    <!-- Subtle body highlight edge -->
+    <path d="M370 470 C400 390, 624 390, 654 470" fill="none" stroke="#FFD59A" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Sound hole -->
+    <circle cx="512" cy="560" r="58" fill="url(#holeGlow)"/>
+    <circle cx="512" cy="560" r="58" fill="none" stroke="#3A322A" stroke-width="8"/>
+    <circle cx="512" cy="560" r="42" fill="#0A0908"/>
+
+    <!-- Bridge -->
+    <rect x="468" y="650" width="88" height="22" rx="6" fill="#3A322A"/>
+    <rect x="478" y="656" width="68" height="6" rx="2" fill="#A89A88" opacity="0.55"/>
+
+    <!-- Neck -->
+    <rect x="488" y="170" width="48" height="310" rx="10" fill="url(#neck)"/>
+    <!-- Nut -->
+    <rect x="484" y="248" width="56" height="10" rx="3" fill="#3A322A"/>
+
+    <!-- Headstock -->
+    <path d="M470 88
+             C470 68, 490 52, 512 52
+             C534 52, 554 68, 554 88
+             L554 175
+             C554 188, 544 196, 512 196
+             C480 196, 470 188, 470 175 Z"
+          fill="url(#wood)"/>
+    <!-- Headstock face plate -->
+    <ellipse cx="512" cy="120" rx="28" ry="42" fill="#C4812E" opacity="0.35"/>
+
+    <!-- Tuning pegs (3+3) — chunky for small-size clarity -->
+    <g fill="#FFD59A">
+      <circle cx="452" cy="92" r="14"/>
+      <circle cx="448" cy="128" r="14"/>
+      <circle cx="452" cy="164" r="14"/>
+      <circle cx="572" cy="92" r="14"/>
+      <circle cx="576" cy="128" r="14"/>
+      <circle cx="572" cy="164" r="14"/>
+    </g>
+    <g fill="#3A322A">
+      <circle cx="452" cy="92" r="6"/>
+      <circle cx="448" cy="128" r="6"/>
+      <circle cx="452" cy="164" r="6"/>
+      <circle cx="572" cy="92" r="6"/>
+      <circle cx="576" cy="128" r="6"/>
+      <circle cx="572" cy="164" r="6"/>
+    </g>
+  </g>
+</svg>
